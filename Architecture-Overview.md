@@ -33,7 +33,7 @@ var sys = ActorSystem.Create("App");
 await actorSystem.SetupEven().Start();
 ```
 
-The main low  inside the *master* are: *reader*, *writer* and *dispatcher*:
+The main actors inside the *master* are: *reader*, *writer* and *dispatcher*:
 
 #### [Reader](https://github.com/nvivo/Even/blob/master/Src/Even/EventStoreReader.cs)
 
