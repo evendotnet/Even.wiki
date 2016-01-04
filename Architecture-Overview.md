@@ -58,35 +58,3 @@ Once the events are written, they are sent to the dispatcher.
 The dispatcher receives events from the writers and publishes them in order to the EventStream. It achieves ordering by tracking the global sequence number for each received event. 
 
 If a gap is detected, it waits a little bit and if the missing event is not received in a few milliseconds, it triggers a read to the store to recover that event or make sure the event was never written. Most databases can skip auto-generated numbers if a transaction is rolled back for example. This process ensures nothing is missed, but also opens the door to things like multiple servers writing to the same database.
-
-## High Level Components
-
-Once we have the core components to read, write and publish events, we add more high level components that are actually used by the application.
-
-#### The Gateway
-
-The gateway is the object you get back when you start Even. It is a reference to the event store. The gateway should allow for any operation to be started from the outside. At first (even if they are not all implemented), these are:
-
-* Send commands to aggregates or command processors
-* Send queries to projections
-* Write raw events to the store
-* Get raw events from the store
-* Possibly access to instrumentation / diagnostics
-
-The gateway also abstracts the messaging nature of Akka into Tasks and a more regular procedural workflow.
-
-#### Aggregates
-
-[TODO]
-
-#### Command Processors
-
-[TODO]
-
-#### Projections
-
-[TODO]
-
-#### Event Processors
-
-[TODO]
