@@ -16,7 +16,7 @@ It's designed to run either as a dedicated service where nodes connect to it tho
 
 Even is mainly thought as a framework to build *single master* service architectures. That means, the server that writes to the database and takes care of things like publishing to projections is viewed as a single server that can have downtimes.
 
-The reson for this is because to make event sourcing simple, one of the requirements is having a simple and consistent event ordering. Even currently depends on the database being able to assign incremental numbers events that won't change. And while it's possible to order events with multi-master, it requires more complex solutions that I don't want to tackle for now.
+The reason for this is because to make event sourcing simple, one of the requirements is having a simple and consistent event ordering. Even currently depends on the database being able to assign incremental numbers events that won't change. And while it's possible to order events with multi-master, it requires more complex solutions that I don't want to tackle for now.
 
 That being said, Even is built to support a reliable query-side by projecting to distributed databases. Reliable write-side can possibly be achieved by means of additional akka actors. It's just not something I'm thinking right now.
 
